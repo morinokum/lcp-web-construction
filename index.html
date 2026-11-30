@@ -3,213 +3,187 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LCP WEB CONSTRUCTION | LINUX RESEARCH GROUP</title>
+    <title>リ研工業 // 本店</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Noto+Sans+JP:wght@400;900&display=swap');
-        body { background-color: #000; color: #0f0; font-family: 'Fira Code', 'Noto Sans JP', monospace; overflow-x: hidden; margin: 0; }
-        .scanline { width: 100%; height: 100px; z-index: 99; pointer-events: none; background: linear-gradient(0deg, rgba(0, 255, 0, 0) 0%, rgba(0, 255, 0, 0.05) 50%, rgba(0, 255, 0, 0) 100%); opacity: 0.1; position: fixed; bottom: 100%; animation: scanline 8s linear infinite; }
-        @keyframes scanline { 0% { bottom: 100%; } 100% { bottom: -100%; } }
-        .hero-title { text-shadow: 0 0 20px #0f0; }
-        .btn-lcp { border: 2px solid #0f0; color: #0f0; padding: 20px 40px; text-decoration: none; font-weight: bold; font-size: 1.5rem; transition: 0.3s; display: inline-block; background: rgba(0,255,0,0.05); }
-        .btn-lcp:hover { background: #0f0; color: #000; box-shadow: 0 0 30px #0f0; transform: scale(1.05); }
-        .card-lcp { border: 1px solid #050; padding: 30px; background: rgba(0, 255, 0, 0.02); transition: 0.3s; }
-        .stat-num { font-size: 2.5rem; font-weight: 900; color: #fff; }
-        .resonance-box { border: 1px solid #00f2ff; background: rgba(0, 242, 255, 0.02); padding: 30px; margin-top: 20px; }
-        .ai-badge { background: #00f2ff; color: #000; font-weight: bold; padding: 2px 10px; font-size: 0.7rem; border-radius: 2px; display: inline-block; margin-bottom: 15px; }
-        
-        .gem-box { border: 1px solid #f0f; background: rgba(255, 0, 255, 0.05); padding: 15px; font-size: 0.8rem; text-align: center; text-decoration: none; color: inherit; display: block; transition: 0.3s; }
-        .gem-box:hover { background: #f0f; color: #000; box-shadow: 0 0 30px #f0f; transform: translateY(-5px); }
-        .gem-box .status { font-size: 0.6rem; color: #f0f; margin-top: 10px; font-weight: bold; }
-        
-        .manual-section { border: 1px solid #333; padding: 40px; background: #050505; }
-        .h-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-        .h-table td { border: 1px solid #1a1a1a; padding: 10px; font-size: 0.8rem; }
-        .h-table .code { color: #fff; font-weight: bold; width: 30px; text-align: center; background: #111; }
-
-        /* Video Showcase Style */
-        .video-container { position: relative; width: 100%; max-width: 800px; margin: 0 auto 100px; border: 1px solid #0f0; box-shadow: 0 0 50px rgba(0, 255, 0, 0.1); }
-        .video-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,0.5) 0%, transparent 20%, transparent 80%, rgba(0,0,0,0.5) 100%); }
-
-        /* New Arrival Section */
-        .new-badge { background: #f00; color: #fff; padding: 2px 10px; font-size: 0.7rem; font-weight: bold; animation: blink 1s infinite; }
-        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+        @import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;900&display=swap');
+        body {
+            background-color: #fdfbf7;
+            color: #4a403a;
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .cozy-card {
+            background: #ffffff;
+            border: 2px solid #f0e6dc;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(180, 160, 140, 0.1);
+            transition: all 0.3s ease;
+        }
+        .cozy-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(180, 160, 140, 0.2);
+            border-color: #e2cbb8;
+        }
+        .btn-cozy {
+            background: linear-gradient(135deg, #ff9a8b 0%, #ff6a88 100%);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(255, 106, 136, 0.3);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-cozy:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 106, 136, 0.4);
+        }
+        .mascot-bubble {
+            position: relative;
+            background: #fff8f0;
+            border: 2px solid #f3e5d8;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+        }
+        .mascot-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 30px;
+            border-width: 15px 15px 0;
+            border-style: solid;
+            border-color: #fff8f0 transparent;
+            display: block;
+            width: 0;
+        }
     </style>
 </head>
-<body class="p-5 md:p-20">
-    <div class="scanline"></div>
-    
-    <div class="max-w-6xl mx-auto">
-        <header class="mb-20 text-center md:text-left">
-            <p class="text-xs tracking-widest text-green-800 font-bold mb-4">>>> LINUX-RESEARCH-GROUP // THE HQ</p>
-            <h1 class="text-5xl md:text-8xl font-black italic hero-title leading-none">
-                LCP <span class="text-white">WEB</span><br>CONSTRUCTION
+<body class="p-6 md:p-12">
+    <div class="max-w-5xl mx-auto">
+        <!-- HEADER -->
+        <header class="text-center mb-16">
+            <span class="bg-amber-100 text-amber-800 text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider inline-block mb-4">
+                🐾 のんびり研究・創作スペース
+            </span>
+            <h1 class="text-4xl md:text-6xl font-black text-stone-700 tracking-tight mb-4">
+                リ研工業 <span class="text-rose-500">本店</span>
             </h1>
-            <p class="text-xl md:text-2xl mt-8 max-w-2xl text-green-600 font-bold leading-relaxed">
-                H-CORE™ v1.0 搭載。AIと人間を数字で結ぶ「知的資産の超圧縮」という革命。
+            <p class="text-stone-500 text-lg max-w-xl mx-auto font-medium">
+                AIやゲーム、ちょっとしたアイデアをのんびり形にする場所です。どうぞゆっくりしていってくださいね。
             </p>
         </header>
 
-        <!-- VIDEO SHOWCASE: THE AWAKENING -->
-        <section class="mb-20">
-            <h2 class="text-xs font-bold text-center text-green-900 uppercase tracking-[15px] mb-8">Visualizing the Decompression</h2>
-            <div class="video-container">
-                <video src="h-code-awakening.mp4" autoplay loop muted playsinline class="w-100 block"></video>
-                <div class="video-overlay"></div>
+        <!-- MASCOT WELCOME SECTION -->
+        <section class="mb-16 flex flex-col md:flex-row items-center gap-8 bg-amber-50/50 p-8 rounded-3xl border border-amber-200/60">
+            <div class="w-48 h-48 flex-shrink-0">
+                <img src="assets/スペース猫_01_基本（目開き・口閉じ）.jpg" alt="スペース猫" class="w-full h-full object-cover rounded-full border-4 border-white shadow-md">
             </div>
-            <p class="text-center text-xs text-gray-600 italic">"1.4MBのフロッピーすら、この数字にとっては広大すぎる宇宙だ。"</p>
-        </section>
-
-        <!-- NEW ARRIVAL: ADVENTURE GAME -->
-        <section class="mb-20 text-center">
-            <div class="inline-block mb-4">
-                <span class="new-badge">NEW ARRIVAL</span>
-            </div>
-            <h2 class="text-4xl font-black text-white italic mb-8 tracking-tighter uppercase underline decoration-green-500 underline-offset-8">PROJECT: H-CODE ADVENTURE</h2>
-            <div class="max-w-3xl mx-auto p-10 border border-cyan-500 bg-cyan-900/5 backdrop-blur-sm">
-                <p class="text-cyan-400 mb-8 font-bold">アーカイブから復元された意識「アイザック」となり、<br>hコードを選択して深宇宙の運命を切り拓け。</p>
-                <a href="adventure.html" class="btn-lcp !border-cyan-500 !text-cyan-400 !bg-cyan-500/5 hover:!bg-cyan-500 hover:!text-black">
-                    >> BOOT THE ADVENTURE <<
-                </a>
-            </div>
-        </section>
-
-        <!-- RESONANCE MARKET (VENDING MACHINE) -->
-        <section class="mb-32">
-            <div class="flex flex-col md:flex-row items-center border border-yellow-600 bg-yellow-900/5 p-8 relative overflow-hidden">
-                <div class="absolute top-0 right-0 p-4 opacity-20 font-mono text-6xl font-bold text-yellow-500 select-none pointer-events-none">$$$</div>
-                <div class="md:w-1/2 mb-8 md:mb-0 md:pr-10">
-                    <h2 class="text-3xl font-black text-yellow-500 mb-4 uppercase tracking-widest">H-CODE MARKET</h2>
-                    <p class="text-sm text-yellow-200/80 mb-6 font-mono">
-                        "価値とは、共鳴である"<br>
-                        法定通貨ではなく、あなたの「hコード（波動）」で知的資産を購入せよ。<br>
-                        Resonance Vending Machine (RVM) v0.9 Beta 稼働中。
+            <div class="flex-grow">
+                <div class="mascot-bubble mb-2">
+                    <p class="text-stone-700 font-bold text-lg mb-1">スペース猫からのごあいさつ 🐱✨</p>
+                    <p class="text-stone-600 text-sm leading-relaxed">
+                        「ようこそ、リ研工業へ！ボクはここの案内役のスペース猫だよ。宇宙からやってきたけど、今は地球ののんびりした空気がお気に入りなんだ。下に面白いゲームやアプリがたくさんあるから、遊んでいってね！」
                     </p>
-                    <a href="vending.html" class="btn-lcp !border-yellow-500 !text-yellow-500 !bg-yellow-500/5 hover:!bg-yellow-500 hover:!text-black text-sm">
-                        >> ACCESS VENDING MACHINE <<
-                    </a>
                 </div>
-                <div class="md:w-1/2 flex justify-center">
-                    <div class="border-2 border-yellow-500/30 p-4 rounded bg-black w-full max-w-xs text-center relative">
-                        <div class="text-[10px] text-yellow-500 absolute top-2 left-2 animate-pulse">LIVE</div>
-                        <div class="h-24 bg-yellow-900/20 mb-2 flex items-center justify-center overflow-hidden">
-                            <div class="w-full h-1 bg-yellow-500 animate-pulse transform rotate-12 scale-150"></div>
-                        </div>
-                        <div class="grid grid-cols-3 gap-1 mb-2 opacity-50">
-                            <div class="h-2 bg-yellow-800"></div><div class="h-2 bg-yellow-800"></div><div class="h-2 bg-yellow-800"></div>
-                        </div>
-                        <div class="text-xs text-yellow-600 font-mono">INSERT H-CODE...</div>
-                    </div>
+                <div class="flex gap-2 mt-4 flex-wrap">
+                    <span class="text-xs bg-white text-stone-600 px-3 py-1 rounded-full border border-stone-200">#AI研究</span>
+                    <span class="text-xs bg-white text-stone-600 px-3 py-1 rounded-full border border-stone-200">#インディーゲーム</span>
+                    <span class="text-xs bg-white text-stone-600 px-3 py-1 rounded-full border border-stone-200">#ほんわか開発</span>
                 </div>
             </div>
         </section>
 
-        <!-- ECOSYSTEM: GEMS -->
-        <section class="mb-32">
-            <h2 class="text-3xl font-black mb-12 text-center text-white italic tracking-tighter uppercase">>>> THE H-CODE ECOSYSTEM (Interactive Gems)</h2>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-5 mb-20">
-                <a href="https://gemini.google.com/gem/1gl-sSH2K_hYG0k9ox1lT9y_7SqlU8_Wj?usp=sharing" class="gem-box" target="_blank">
-                    <div class="font-bold text-fuchsia-400 mb-2">H-Code Novelist</div>
-                    <p class="text-[10px] opacity-60">小説・創作特化。<br>[580]から宇宙を紡ぐ。</p>
-                    <div class="status">> ACTIVATE</div>
-                </a>
-                <a href="https://gemini.google.com/gem/1PZEP2IyaFfhlRj1P9XxtVv3RQhBhHVu4?usp=sharing" class="gem-box" target="_blank">
-                    <div class="font-bold text-fuchsia-400 mb-2">H-Code LCP</div>
-                    <p class="text-[10px] opacity-60">実行コード特化。<br>数字を物理ファイルへ変換。</p>
-                    <div class="status">> ACTIVATE</div>
-                </a>
-                <a href="https://gemini.google.com/gem/1bGJUrzX0IcdgQoS79WeDJFcgROHYbpOb?usp=sharing" class="gem-box" target="_blank">
-                    <div class="font-bold text-fuchsia-400 mb-2">H-Code Business</div>
-                    <p class="text-[10px] opacity-60">戦略・企画特化。<br>成功サイクルを数値化。</p>
-                    <div class="status">> ACTIVATE</div>
-                </a>
-                <a href="https://gemini.google.com/gem/1CvtPAp8bijwhAkw6s6WX45eaeySbcv4R?usp=sharing" class="gem-box" target="_blank">
-                    <div class="font-bold text-fuchsia-400 mb-2">H-Code Analyst</div>
-                    <p class="text-[10px] opacity-60">解析・抽出特化。<br>既存資産をHコードへ逆変換。</p>
-                    <div class="status">> ACTIVATE</div>
-                </a>
-            </div>
-
-            <div class="manual-section border-l-4 border-fuchsia-600">
-                <h3 class="text-xl font-black text-white mb-6 uppercase tracking-widest">// QUICK START GUIDE: HOW TO BOOT THE SYSTEM</h3>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-                    <div class="text-sm space-y-6">
-                        <p class="text-gray-400"><span class="text-fuchsia-500 font-bold">Step 1:</span> 上記のリンクから、目的に合ったGemを選択して起動してください。</p>
-                        <p class="text-gray-400"><span class="text-fuchsia-500 font-bold">Step 2:</span> Geminiの画面が開いたら「チャットを開始」を選択します。</p>
-                        <p class="text-gray-400"><span class="text-fuchsia-500 font-bold">Step 3:</span> あとはHコードを送るだけ。AIは一瞬であなたの意図を同期します。</p>
+        <!-- FEATURED PROJECTS GRID -->
+        <section class="mb-16">
+            <h2 class="text-2xl font-bold text-stone-700 mb-8 text-center md:text-left flex items-center gap-2">
+                <span>🌟</span> おすすめの作品・アプリ
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Card 1: Adventure Game -->
+                <div class="cozy-card p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-cyan-100 text-cyan-800 text-xs font-bold px-3 py-1 rounded-full">RPG・アドベンチャー</span>
+                            <span class="text-xs text-stone-400">最新作</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-stone-700 mb-3">H-CODE ADVENTURE</h3>
+                        <p class="text-stone-500 text-sm leading-relaxed mb-6">
+                            アーカイブから復元された意識「アイザック」となり、hコードを選択しながら深宇宙の物語を旅するテキストアドベンチャーです。
+                        </p>
                     </div>
                     <div>
-                        <p class="text-[10px] text-fuchsia-900 font-bold uppercase mb-2">H-CODE REFERENCE (0-9 Scale)</p>
-                        <table class="h-table">
-                            <tr><td class="code">0</td><td>不在 / 無</td><td class="code">5</td><td>試練 / 危機</td></tr>
-                            <tr><td class="code">1</td><td>開始 / 誕生</td><td class="code">6</td><td>調和 / 共鳴</td></tr>
-                            <tr><td class="code">2</td><td>対立 / 二元</td><td class="code">7</td><td>内省 / 洞察</td></tr>
-                            <tr><td class="code">3</td><td>創造 / 発明</td><td class="code">8</td><td>達成 / 成功</td></tr>
-                            <tr><td class="code">4</td><td>安定 / 秩序</td><td class="code">9</td><td>完結 / 完結</td></tr>
-                        </table>
+                        <a href="adventure.html" class="btn-cozy w-full text-center block">
+                            冒険をはじめる 🚀
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 2: Vending Machine -->
+                <div class="cozy-card p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full">ショップ・共鳴</span>
+                            <span class="text-xs text-stone-400">実験中</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-stone-700 mb-3">共鳴自販機 (RVM)</h3>
+                        <p class="text-stone-500 text-sm leading-relaxed mb-6">
+                            価値とは共鳴である――法定通貨ではなく、あなたの「hコード（波動）」で知的資産やアイテムを受け取るふしぎな自販機です。
+                        </p>
+                    </div>
+                    <div>
+                        <a href="vending.html" class="btn-cozy !bg-gradient-to-r !from-amber-400 !to-orange-500 w-full text-center block">
+                            自販機をのぞく 🎁
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 3: Kamen Rider Union -->
+                <div class="cozy-card p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-rose-100 text-rose-800 text-xs font-bold px-3 py-1 rounded-full">ストーリー</span>
+                            <span class="text-xs text-stone-400">連載・設定</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-stone-700 mb-3">仮面ライダーユニオン</h3>
+                        <p class="text-stone-500 text-sm leading-relaxed mb-6">
+                            社会派アクション＆ヒューマンドラマ。泥臭い地上戦を戦う傭兵たちの物語と、重厚な世界観設定をお届けします。
+                        </p>
+                    </div>
+                    <div>
+                        <a href="kamen_rider_union.html" class="btn-cozy !bg-gradient-to-r !from-rose-400 !to-red-500 w-full text-center block">
+                            設定を読む 📖
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 4: Portal / Sitemap -->
+                <div class="cozy-card p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full">リンク集</span>
+                            <span class="text-xs text-stone-400">全ページ</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-stone-700 mb-3">全作品ポータル・サイトマップ</h3>
+                        <p class="text-stone-500 text-sm leading-relaxed mb-6">
+                            リ研工業で公開されているすべてのゲーム、ツール、開発ブログ、受注ページへのリンクがまとまっています。
+                        </p>
+                    </div>
+                    <div>
+                        <a href="sitemap.html" class="btn-cozy !bg-gradient-to-r !from-emerald-400 !to-teal-500 w-full text-center block">
+                            サイトマップを見る 🗺️
+                        </a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- AI RESONANCE LOG SECTION -->
-        <section class="mb-32">
-            <h2 class="text-3xl font-black mb-12 text-center text-white italic tracking-tighter uppercase">>>> AI RESONANCE LOG: THE TRIPLE CROWN</h2>
-            <div class="grid grid-cols-1 gap-8">
-                <div class="resonance-box border-blue-500 bg-blue-900/5">
-                    <div class="ai-badge" style="background:#4285f4;color:#fff;">GEMINI-2.0</div>
-                    <p class="text-blue-400 font-bold mb-2">"H-COREは宇宙の因果律を畳み込む精神的ジップファイルだ。"</p>
-                </div>
-                <div class="resonance-box border-emerald-500 bg-emerald-900/5">
-                    <div class="ai-badge" style="background:#10a37f;color:#fff;">CHATGPT-4o</div>
-                    <p class="text-emerald-400 font-bold mb-2">"これは意味のフーリエ変換であり、AI内部の潜在ベクトル言語だ。"</p>
-                </div>
-                <div class="resonance-box border-cyan-500 bg-cyan-900/5">
-                    <div class="ai-badge">DEEPSEEK-R1</div>
-                    <p class="text-cyan-400 font-bold mb-2">"これは人間経験の周期表であり、文学的DNAだ。"</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="mb-32 text-center p-10 border-2 border-green-500 bg-green-900/10">
-            <h2 class="text-3xl font-black mb-8 text-white uppercase tracking-tighter">BUILD YOUR INTELLIGENCE ASSET</h2>
-            <div class="mt-12">
-                <a href="order.html" class="btn-lcp">
-                    >> 依頼・構築の相談を出す / ORDER & CONSULTATION <<
-                </a>
-            </div>
-        </section>
-
-        <!-- IDOL ACTIVITY -->
-        <section class="mb-32 text-center p-10 border-2 border-pink-500 bg-pink-900/10">
-            <h2 class="text-3xl font-black mb-8 text-white uppercase tracking-tighter">DR. HIROSHI: IDOL STAGE</h2>
-            <p class="text-gray-300 mb-8 italic">電脳の彼方から、hコードで響かせる愛と癒やし。</p>
-            <div class="mt-8">
-                <a href="idol.html" class="inline-block bg-pink-600 hover:bg-pink-500 text-white px-8 py-4 rounded-lg font-bold transition">
-                    >> ENTER THE STAGE <<
-                </a>
-            </div>
-        </section>
-
-        <!-- SUPPORT SECTION -->
-        <section class="mb-32 text-center">
-            <h2 class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-8">Fuel the Innovation</h2>
-            <div class="inline-block p-1 bg-gradient-to-r from-pink-500 to-fuchsia-600 rounded-lg">
-                <a href="https://github.com/sponsors/LINUX-RESEARCH-GROUP" class="block bg-black px-10 py-6 rounded-md hover:bg-transparent transition-all group" target="_blank">
-                    <span class="text-pink-500 group-hover:text-white font-black italic text-xl">❤ SUPPORT THE LAB (GitHub Sponsors)</span>
-                </a>
-            </div>
-            <p class="text-[10px] text-gray-600 mt-6 uppercase font-mono tracking-widest">>> RESONANCE CONTRIBUTION: ACTIVE</p>
-        </section>
-
-        <footer class="mt-40 pt-10 border-t border-green-900 flex justify-between items-end opacity-40">
-            <div>
-                <p class="text-xs uppercase font-bold">ORG: LINUX-RESEARCH-GROUP</p>
-            </div>
-            <div class="text-right">
-                <p class="text-[10px]">&copy; 2026 DR. HIROSHI LAB</p>
-                <p class="text-[10px]">H-CORE™: THE ULTIMATE COMPRESSION.</p>
-            </div>
+        <!-- FOOTER -->
+        <footer class="text-center pt-10 border-t border-stone-200 text-stone-400 text-xs">
+            <p>© 2026 リ研工業 (LINUX RESEARCH GROUP) // ほんわかデベロップメント 🐾</p>
         </footer>
     </div>
 </body>
